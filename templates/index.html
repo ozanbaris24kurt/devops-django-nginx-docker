@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Anasayfa — Barış Editorial{% endblock %}
+{% block content %}
+<form method="get" class="search">
+  <input type="text" name="q" placeholder="Ara..." value="{{ q|default:'' }}">
+  <button>Ara</button>
+</form>
+
+{% for p in posts %}
+<article class="post">
+  <h2><a href="{% url 'post_detail' p.slug %}">{{ p.title }}</a></h2>
+  <div class="meta">{{ p.created_at|date:"d.m.Y H:i" }}</div>
+  <p>{{ p.body|truncatechars:240 }}</p>
+  {% if p.tags.all %}
+  <div class="tags">
+    {% for t in p.tags.all %}<span class="tag">{{ t.name }}</span>{% endfor %}
+  </div>
+  {% endif %}
+</article>
+{% empty %}
+<p>Henüz yazı yok.</p>
+{% endfor %}
+{% endblock %}

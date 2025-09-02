@@ -1,0 +1,9 @@
+DEBUG=1
+SECRET_KEY=<change-me>
+ALLOWED_HOSTS=127.0.0.1,localhost
+
+DATABASE_URL=
+
+ADMIN_USER=admin
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=<change-me>

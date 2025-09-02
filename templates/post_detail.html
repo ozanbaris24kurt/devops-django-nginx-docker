@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} — Barış Editorial{% endblock %}
+{% block content %}
+<article class="post">
+  <h1>{{ post.title }}</h1>
+  <div class="meta">{{ post.created_at|date:"d.m.Y H:i" }}</div>
+  <div class="tags">{% for t in post.tags.all %}<span class="tag">{{ t.name }}</span>{% endfor %}</div>
+  <div class="body">{{ post.body|linebreaks }}</div>
+</article>
+{% endblock %}

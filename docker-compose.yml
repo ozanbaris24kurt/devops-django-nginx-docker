@@ -1,0 +1,40 @@
+version: "3.9"
+services:
+  web:
+    build: .
+    env_file:
+      - ./.env
+      - ./env_sample
+    volumes:
+      - ./data:/app/data
+      - ./templates:/app/templates
+      - ./content:/app/content
+    command: >
+      /bin/sh -c "set -e &&
+                  python manage.py makemigrations content &&
+                  python manage.py migrate &&
+                  python - <<'PY'
+from django.contrib.auth import get_user_model
+import os
+u = get_user_model()
+user = u.objects.filter(username=os.environ.get('ADMIN_USER','admin')).first()
+if not user:
+    u.objects.create_superuser(
+        os.environ.get('ADMIN_USER','admin'),
+        os.environ.get('ADMIN_EMAIL','admin@example.com'),
+        os.environ.get('ADMIN_PASSWORD','<change-me>'))
+PY
+                  && gunicorn BarisEditorial.wsgi:application -b 0.0.0.0:8000"
+    ports:
+      - "8000:8000"
+
+  nginx:
+    image: nginx:alpine
+    depends_on:
+      - web
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./ssl:/etc/ssl/private:ro
+    ports:
+      - "80:80"
+      - "443:443"

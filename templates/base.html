@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Barış Editorial{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin:0; background:#f7f7f7; color:#222; }
+    .container { max-width: 900px; margin: 0 auto; padding: 16px; }
+    header, footer { background:#fff; border-bottom:1px solid #eee; }
+    a { text-decoration:none; color:#333; }
+    .search { display:flex; gap:8px; margin-bottom:16px; }
+    .post { background:#fff; border:1px solid #eee; padding:16px; margin:12px 0; }
+    .tag { display:inline-block; background:#eef; border:1px solid #dde; padding:2px 6px; border-radius:4px; margin-right:6px; font-size:12px; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a href="/" class="brand">Barış Editorial</a> — <a href="/admin/">Yönetim</a>
+  </div>
+</header>
+<main class="container">
+  {% block content %}{% endblock %}
+</main>
+<footer>
+  <div class="container"><small>&copy; 2025 Barış Editorial</small></div>
+</footer>
+</body>
+</html>
