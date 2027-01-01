@@ -87,6 +87,6 @@ docker compose down -v   # also deletes the database
 
 ## Credits and license
 
-This project is based on [PyEditorial](https://github.com/egetunckanat/PyEditorial), an open source Django CMS by [egetunckanat](https://github.com/egetunckanat). The application here is a much smaller version with its own Docker setup.
+This project is based on [PyEditorial](https://github.com/mavenium/PyEditorial), an open source Django CMS by [mavenium](https://github.com/mavenium). While building it I used the examples in [Ege Tunç Kanat's fork](https://github.com/egetunckanat/PyEditorial). The application here is a much smaller version with its own Docker setup.
 
 Licensed under the [GNU General Public License v3.0](LICENSE).
