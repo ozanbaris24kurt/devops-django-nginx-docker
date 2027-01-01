@@ -1,0 +1,26 @@
+# Secrets
+.env
+.env.*
+!.env.example
+ssl/*
+!ssl/.gitkeep
+*.pem
+*.key
+*.crt
+
+# Python / Django
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+staticfiles/
+media/
+*.sqlite3
+*.log
+
+# OS / editor
+.DS_Store
+__MACOSX/
+Thumbs.db
+.idea/
+.vscode/

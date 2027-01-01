@@ -1,19 +1,22 @@
 #!/usr/bin/env bash
 set -euo pipefail
+cd "$(dirname "$0")"
 
 if [ ! -f .env ]; then
-  cp env_sample .env
-  echo "Created .env from env_sample"
+  cp .env.example .env
+  echo "Created .env from .env.example. Fill in the <...> values, then run this script again."
+  exit 1
 fi
 
-if [ "${1-}" = "local" ]; then
-  python3 -m venv .venv
-  source .venv/bin/activate
-  pip install -r requirements.txt
-  python manage.py migrate
-  echo "from django.contrib.auth import get_user_model; U=get_user_model(); u=U.objects.filter(username='${ADMIN_USER:-admin}').first(); U.objects.create_superuser('${ADMIN_USER:-admin}', '${ADMIN_EMAIL:-admin@example.com}', '${ADMIN_PASSWORD:-<change-me>}') if not u else None"   | python manage.py shell
-  python manage.py runserver
-  exit 0
+if grep -Eq '^[A-Z_]+=<' .env; then
+  echo ".env still contains <...> placeholders." >&2
+  exit 1
+fi
+
+if [ ! -f ssl/cert.pem ] || [ ! -f ssl/key.pem ]; then
+  MSYS_NO_PATHCONV=1 openssl req -x509 -newkey rsa:2048 -nodes -days 365 \
+    -keyout ssl/key.pem -out ssl/cert.pem \
+    -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost,IP:127.0.0.1"
 fi
 
 docker compose up --build

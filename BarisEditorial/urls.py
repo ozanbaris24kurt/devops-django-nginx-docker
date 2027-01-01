@@ -4,6 +4,6 @@ from content import views as content_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', blog_views.index, name='index'),
-    path('p/<slug:slug>/', blog_views.post_detail, name='post_detail'),
+    path('', content_views.index, name='index'),
+    path('p/<slug:slug>/', content_views.post_detail, name='post_detail'),
 ]
